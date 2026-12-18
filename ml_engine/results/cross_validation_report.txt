@@ -1,0 +1,18 @@
+VALIDATION CROISÉE STRATIFIÉE 5-FOLD
+
+        Model  F1_Macro_Mean  F1_Macro_Std  Accuracy_Mean  Accuracy_Std  Training_Time_Mean
+Decision Tree       0.954915      0.004328       0.998250      0.000104           15.256329
+     LightGBM       0.760581      0.188238       0.962386      0.033834           32.590039
+
+Résultats détaillés :
+ Fold         Model  F1_Macro  Accuracy  Training_Time
+    1 Decision Tree  0.950750  0.998326      15.608383
+    1      LightGBM  0.629876  0.940190      28.355306
+    2 Decision Tree  0.956143  0.998091      14.077904
+    2      LightGBM  0.965899  0.998845      31.216552
+    3 Decision Tree  0.951713  0.998227      15.164322
+    3      LightGBM  0.627813  0.945392      38.033077
+    4 Decision Tree  0.961658  0.998359      15.708886
+    4      LightGBM  0.967390  0.998854      34.050528
+    5 Decision Tree  0.954313  0.998249      15.722152
+    5      LightGBM  0.611927  0.928648      31.294730

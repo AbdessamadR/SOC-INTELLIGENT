@@ -1,0 +1,8 @@
+,Bots,Brute Force,DDoS,DoS,Normal Traffic,Port Scanning,Web Attacks
+Bots,367,0,0,0,22,0,0
+Brute Force,0,1829,0,0,0,1,0
+DDoS,0,0,25601,0,2,0,0
+DoS,0,0,0,38722,12,9,6
+Normal Traffic,214,27,87,220,418149,250,32
+Port Scanning,0,0,0,4,4,18129,2
+Web Attacks,0,0,0,3,3,0,423

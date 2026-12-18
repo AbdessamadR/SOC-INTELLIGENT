@@ -1,0 +1,13 @@
+                precision    recall  f1-score   support
+
+          Bots       0.61      0.97      0.75       389
+   Brute Force       1.00      1.00      1.00      1830
+          DDoS       1.00      1.00      1.00     25603
+           DoS       1.00      1.00      1.00     38749
+Normal Traffic       1.00      1.00      1.00    418979
+ Port Scanning       0.99      1.00      0.99     18139
+   Web Attacks       0.95      0.99      0.97       429
+
+      accuracy                           1.00    504118
+     macro avg       0.93      0.99      0.96    504118
+  weighted avg       1.00      1.00      1.00    504118

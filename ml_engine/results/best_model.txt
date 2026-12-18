@@ -1,0 +1,4 @@
+Meilleur modèle : LightGBM
+Critère de sélection : F1-Macro validation
+F1-Macro validation : 0.9670
+F1-Macro test : 0.9664

@@ -1,0 +1,36 @@
+EVALUATION DU SEUIL BOTS 0.95
+
+  Configuration  Accuracy  F1_Macro  Precision_Bots  Recall_Bots  F1_Bots  TP_Bots  FP_Bots  FN_Bots  Normal_to_Bots
+ Seuil original  0.998937  0.966362        0.673214     0.969152 0.794521      377      183       12             183
+Seuil Bots 0.95  0.998972  0.968324        0.698502     0.958869 0.808234      373      161       16             161
+
+--- RAPPORT ORIGINAL ---
+                precision    recall  f1-score   support
+
+          Bots       0.67      0.97      0.79       389
+   Brute Force       0.99      1.00      1.00      1830
+          DDoS       1.00      1.00      1.00     25603
+           DoS       1.00      1.00      1.00     38749
+Normal Traffic       1.00      1.00      1.00    418979
+ Port Scanning       0.99      1.00      0.99     18139
+   Web Attacks       0.97      1.00      0.98       429
+
+      accuracy                           1.00    504118
+     macro avg       0.95      0.99      0.97    504118
+  weighted avg       1.00      1.00      1.00    504118
+
+
+--- RAPPORT SEUIL 0.95 ---
+                precision    recall  f1-score   support
+
+          Bots       0.70      0.96      0.81       389
+   Brute Force       0.99      1.00      1.00      1830
+          DDoS       1.00      1.00      1.00     25603
+           DoS       1.00      1.00      1.00     38749
+Normal Traffic       1.00      1.00      1.00    418979
+ Port Scanning       0.99      1.00      0.99     18139
+   Web Attacks       0.97      1.00      0.98       429
+
+      accuracy                           1.00    504118
+     macro avg       0.95      0.99      0.97    504118
+  weighted avg       1.00      1.00      1.00    504118

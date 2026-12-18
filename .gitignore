@@ -1,0 +1,40 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Environnement et secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Donnees volumineuses et generees
+data/raw/*
+data/processed/*
+!data/processed/feature_names.joblib
+!data/processed/label_encoder.joblib
+data/alerts/*
+data/logs/*
+
+# Fichiers temporaires
+*.tmp
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Fichiers systeme
+.DS_Store
+Thumbs.db
+
+# Fichiers techniques de modernisation / telemetrie
+.github/modernize/
+
+# Ancien modele obsolete
+/models/
