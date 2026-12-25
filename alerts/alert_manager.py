@@ -41,18 +41,35 @@ class AlertManager:
         print("Gestionnaire d'alertes initialise.")
 
     def determine_severity(self, attack_type):
+        return SEVERITY_LEVELS.get(attack_type, "MEDIUM")
 
-        return SEVERITY_LEVELS.get(
-            attack_type,
-            "MEDIUM"
-        )
+    @staticmethod
+    def make_json_safe(value):
+        """Convertit les valeurs Pandas/Numpy en valeurs JSON."""
 
-    def create_alert(self, detection):
-
-        if detection["predicted_class"] == "Normal Traffic":
+        if value is None:
             return None
 
+        try:
+            if pd.isna(value):
+                return None
+        except (TypeError, ValueError):
+            pass
+
+        if hasattr(value, "isoformat"):
+            return value.isoformat()
+
+        if hasattr(value, "item"):
+            return value.item()
+
+        return value
+
+    def create_alert(self, detection, flow=None, flow_index=None):
+
         attack_type = detection["predicted_class"]
+
+        if attack_type == "Normal Traffic":
+            return None
 
         alert = {
             "alert_id": str(uuid.uuid4()),
@@ -67,6 +84,16 @@ class AlertManager:
             )
         }
 
+        # Conserver le contexte du flux original
+        if flow is not None:
+
+            alert["flow_index"] = flow_index
+
+            alert["flow_context"] = {
+                str(column): self.make_json_safe(value)
+                for column, value in flow.items()
+            }
+
         return alert
 
     def save_alerts(self, alerts):
@@ -77,6 +104,7 @@ class AlertManager:
         existing_alerts = []
 
         if ALERTS_FILE.exists():
+
             try:
                 with open(ALERTS_FILE, "r", encoding="utf-8") as file:
                     existing_alerts = json.load(file)
@@ -99,17 +127,20 @@ class AlertManager:
                 existing_alerts,
                 file,
                 indent=4,
-                ensure_ascii=False
+                ensure_ascii=False,
+                allow_nan=False
             )
 
         temp_file.replace(ALERTS_FILE)
 
         return len(alerts)
 
-    def process_detections(self, detections):
+    def process_detections(self, detections, flows=None):
 
         if not isinstance(detections, pd.DataFrame):
-            raise TypeError("Les detections doivent etre un DataFrame.")
+            raise TypeError(
+                "Les detections doivent etre un DataFrame."
+            )
 
         required_columns = {
             "predicted_class",
@@ -124,14 +155,41 @@ class AlertManager:
                 f"Colonnes manquantes : {sorted(missing)}"
             )
 
+        # Vérifier les flux originaux
+        if flows is not None:
+
+            if not isinstance(flows, pd.DataFrame):
+                raise TypeError(
+                    "Les flux doivent etre un DataFrame."
+                )
+
+            if len(flows) != len(detections):
+                raise ValueError(
+                    "Le nombre de flux ne correspond pas "
+                    "au nombre de detections."
+                )
+
         alerts = []
 
-        for _, detection in detections.iterrows():
+        for position in range(len(detections)):
+
+            detection = detections.iloc[position]
 
             if not bool(detection["is_malicious"]):
                 continue
 
-            alert = self.create_alert(detection)
+            flow = None
+            flow_index = None
+
+            if flows is not None:
+                flow = flows.iloc[position]
+                flow_index = str(flows.index[position])
+
+            alert = self.create_alert(
+                detection=detection,
+                flow=flow,
+                flow_index=flow_index
+            )
 
             if alert:
                 alerts.append(alert)
